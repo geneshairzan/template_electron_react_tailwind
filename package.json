@@ -1,0 +1,52 @@
+{
+  "name": "electron-react-tailwind-v4",
+  "version": "1.0.0",
+  "description": "simple dekstop vDeck App",
+  "author": "genesha",
+  "type": "module",
+  "private": true,
+  "workspaces": [
+    "renderer"
+  ],
+  "main": "electron/main.js",
+  "scripts": {
+    "setup": "node setup.js",
+    "dev": "concurrently \"npm:dev:*\"",
+    "dev:renderer": "cd renderer && vite",
+    "dev:electron": "electronmon ./electron/main.js",
+    "build": "npm run build:renderer && electron-builder",
+    "build:renderer": "cd renderer && npm run build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "electron": "^31.0.0",
+    "electron-builder": "^26.0.12",
+    "electronmon": "^2.0.0"
+  },
+  "build": {
+    "appId": "com.geneshadev.vdeck",
+    "productName": "vdeck",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "renderer/dist/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "electron-is-dev": "^3.0.1"
+  }
+}
